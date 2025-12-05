@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Productivity Hub · All-in-One</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #1f2933 0, #020617 50%, #000 100%);
+            color: #e5e7eb;
+        }
+
+        .wrapper {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(12px);
+            background: linear-gradient(to right, rgba(15,23,42,0.94), rgba(15,23,42,0.8));
+            border-bottom: 1px solid rgba(148,163,184,0.2);
+        }
+
+        .nav-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: conic-gradient(from 130deg, #22c55e, #3b82f6, #f97316, #22c55e);
+        }
+
+        .nav-links a {
+            margin-left: 1rem;
+            font-size: 0.88rem;
+            text-decoration: none;
+            color: #cbd5f5;
+            opacity: 0.9;
+            transition: opacity 0.15s ease, color 0.15s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: #f97316;
+        }
+
+        /* Page sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Hero (Landing) */
+        .hero {
+            padding-top: 2.4rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.2fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(96,165,250,0.6);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            color: #93c5fd;
+        }
+
+        .hero-title {
+            margin-top: 1.1rem;
+            font-size: clamp(2rem, 2.4vw + 1.3rem, 2.8rem);
+            line-height: 1.15;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to right, #f97316, #facc15, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            margin-top: 0.9rem;
+            font-size: 0.95rem;
+            color: #9ca3af;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            margin-top: 1.3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .hero-card {
+            border-radius: 1.4rem;
+            padding: 1.1rem 1.2rem 1.2rem;
+            border: 1px solid rgba(148,163,184,0.25);
+            background: radial-gradient(circle at top, rgba(15,23,42,0.4), rgba(15,23,42,0.97));
+            box-shadow: 0 14px 50px rgba(0,0,0,0.8);
+            font-size: 0.86rem;
+        }
+
+        .hero-card-title {
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-list {
+            list-style: none;
+            border-top: 1px solid rgba(31,41,55,1);
+            border-bottom: 1px solid rgba(31,41,55,1);
+            padding: 0.55rem 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+            color: #9ca3af;
+        }
+
+        .hero-list li span:first-child {
+            opacity: 0.8;
+        }
+
+        .hero-note {
+            color: #9ca3af;
+            font-size: 0.8rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.55rem 1.2rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.4);
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+        }
+
+        .btn.primary {
+            background: radial-gradient(circle at top left, rgba(59,130,246,0.2), rgba(15,23,42,0.96));
+            color: #e5e7eb;
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: #cbd5f5;
+            border-style: dashed;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            border-color: #f97316;
+            box-shadow: 0 14px 40px rgba(15,23,42,0.9);
+        }
+
+        /* Tools Grid */
+        .section {
+            margin-top: 2.8rem;
+        }
+
+        .section-heading {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #9ca3af;
+        }
+
+        .section-text {
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            color: #9ca3af;
+            max-width: 580px;
+        }
+
+        .tools-grid {
+            margin-top: 1.4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .tool-card {
+            border-radius: 1.1rem;
+            padding: 1rem;
+            border: 1px solid rgba(148,163,184,0.25);
+            background: radial-gradient(circle at top left, rgba(59,130,246,0.16), rgba(15,23,42,0.98));
+            font-size: 0.88rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.13s ease;
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(15,23,42,0.9);
+            border-color: #f97316;
+        }
+
+        .tool-tag {
+            font-size: 0.74rem;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.13em;
+        }
+
+        .tool-card h3 {
+            font-size: 1rem;
+        }
+
+        /* App Header */
+        .app-header {
+            margin-top: 2rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .app-header h1 {
+            font-size: 1.7rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .app-header p {
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        /* Glass Card */
+        .glass {
+            border-radius: 1.4rem;
+            padding: 1.3rem 1.2rem;
+            border: 1px solid rgba(148,163,184,0.25);
+            background: radial-gradient(circle at top, rgba(15,23,42,0.45), rgba(15,23,42,0.98));
+            box-shadow: 0 16px 50px rgba(0,0,0,0.85);
+        }
+
+        /* STOPWATCH STYLES */
+        .stopwatch {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr);
+            gap: 1.3rem;
+            align-items: flex-start;
+        }
+
+        .stopwatch-main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timer-circle {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            border: 2px solid rgba(148,163,184,0.4);
+            display: grid;
+            place-items: center;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .timer-circle::before {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border-radius: inherit;
+            background: radial-gradient(circle at top left, rgba(59,130,246,0.2), rgba(15,23,42,1));
+        }
+
+        .timer-time {
+            position: relative;
+            z-index: 1;
+            font-size: 1.7rem;
+            letter-spacing: 0.08em;
+        }
+
+        .timer-sub {
+            position: relative;
+            z-index: 1;
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-top: 0.15rem;
+        }
+
+        .timer-progress {
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            border: 3px solid transparent;
+            border-top-color: #f97316;
+            border-right-color: #22c55e;
+            transform: rotate(-90deg);
+            transition: transform 0.1s linear;
+            opacity: 0.9;
+        }
+
+        .stopwatch-buttons {
+            display: flex;
+            gap: 0.7rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .hint {
+            margin-top: 0.4rem;
+            font-size: 0.78rem;
+            color: #9ca3af;
+            text-align: center;
+        }
+
+        .laps {
+            border-radius: 1.2rem;
+            border: 1px dashed rgba(148,163,184,0.4);
+            padding: 1rem 0.9rem;
+            font-size: 0.8rem;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .laps-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            color: #9ca3af;
+        }
+
+        .chip {
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.7);
+            background: transparent;
+            color: #e5e7eb;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .lap-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(31,41,55,1);
+        }
+
+        .empty-text {
+            color: #9ca3af;
+        }
+
+        /* QUIZ STYLES */
+        .quiz-card {
+            background: #0f172a;
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: #9ca3af;
+            margin-bottom: 0.2rem;
+        }
+
+        .quiz-progress {
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: #020617;
+            overflow: hidden;
+        }
+
+        .quiz-progress-inner {
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: linear-gradient(to right, #22c55e, #f97316);
+            transition: width 0.25s ease;
+        }
+
+        .quiz-main {
+            display: grid;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .quiz-question {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #e5e7eb;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 0.55rem;
+            margin-top: 0.6rem;
+        }
+
+        .quiz-option {
+            text-align: left;
+            padding: 0.7rem 0.9rem;
+            border-radius: 0.9rem;
+            border: 1px solid #4b5563;
+            background: #111827;
+            color: #f9fafb;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
+            box-shadow: 0 0 0 1px rgba(15,23,42,0.9);
+        }
+
+        .quiz-option:hover {
+            transform: translateY(-1px);
+            border-color: #60a5fa;
+            background: #1f2937;
+            box-shadow: 0 0 0 1px #60a5fa;
+        }
+
+        .quiz-option.correct {
+            background: #14532d;
+            border-color: #22c55e;
+            box-shadow: 0 0 0 1px #22c55e;
+        }
+
+        .quiz-option.wrong {
+            background: #7f1d1d;
+            border-color: #ef4444;
+            box-shadow: 0 0 0 1px #ef4444;
+        }
+
+        .quiz-footer {
+            margin-top: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: #9ca3af;
+        }
+
+        .summary {
+            display: grid;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .summary-score {
+            margin-top: 0.2rem;
+        }
+
+        .summary-text {
+            color: #9ca3af;
+        }
+
+        .summary-actions {
+            margin-top: 0.5rem;
+        }
+
+        /* TODO STYLES */
+        .todo-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
+            gap: 1.3rem;
+        }
+
+        .todo-form {
+            display: grid;
+            gap: 0.7rem;
+        }
+
+        .field {
+            display: grid;
+            gap: 0.25rem;
+        }
+
+        label {
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        .input,
+        select {
+            padding: 0.5rem 0.55rem;
+            border-radius: 0.7rem;
+            border: 1px solid rgba(148,163,184,0.5);
+            background: rgba(15,23,42,0.98);
+            color: #e5e7eb;
+            font-size: 0.9rem;
+        }
+
+        .input:focus,
+        select:focus {
+            outline: none;
+            border-color: #f97316;
+        }
+
+        .todo-panel {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .filter {
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.6);
+            background: transparent;
+            color: #e5e7eb;
+            font-size: 0.78rem;
+            cursor: pointer;
+            opacity: 0.9;
+        }
+
+        .filter.active {
+            border-color: #f97316;
+            opacity: 1;
+        }
+
+        .task-list {
+            flex: 1;
+            display: grid;
+            gap: 0.6rem;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .task {
+            border-radius: 1rem;
+            border: 1px solid rgba(75,85,99,0.9);
+            padding: 0.55rem 0.65rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.3rem;
+            font-size: 0.85rem;
+            background: rgba(15,23,42,0.96);
+        }
+
+        .task.completed {
+            opacity: 0.6;
+            border-style: dashed;
+        }
+
+        .task-main {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .task-title {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .task-meta {
+            font-size: 0.78rem;
+            color: #9ca3af;
+        }
+
+        .task-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            align-items: flex-end;
+        }
+
+        .small-btn {
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.6);
+            background: transparent;
+            color: #e5e7eb;
+            font-size: 0.76rem;
+            cursor: pointer;
+        }
+
+        .empty {
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.3rem;
+            border-top: 1px solid rgba(31,41,55,1);
+            font-size: 0.78rem;
+            color: #6b7280;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-card {
+                margin-top: 1rem;
+            }
+
+            .nav-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.4rem;
+            }
+
+            .stopwatch {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .todo-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-inner">
+        <div class="brand" onclick="showPage('home')">
+            <span class="logo-dot"></span>
+            <span>Productivity Hub</span>
+        </div>
+        <div class="nav-links">
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showPage('stopwatch')">Stopwatch</a>
+            <a onclick="showPage('quiz')">Quiz</a>
+            <a onclick="showPage('todo')">To-Do</a>
+        </div>
+    </div>
+</nav>
+
+<main class="wrapper">
+    <!-- HOME / LANDING PAGE -->
+    <section id="home" class="page-section active">
+        <section class="hero">
+            <div class="hero-left">
+                <div class="badge">
+                    <span>SkillCraft Internship · Combined Project</span>
+                </div>
+                <h1 class="hero-title">
+                    A small <span class="hero-gradient">productivity hub</span>
+                    with all tools in one place.
+                </h1>
+                <p class="hero-subtitle">
+                    This unified hub combines a landing page, stopwatch, quiz game, and to-do manager into one seamless experience. Navigate between tools using the menu above.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn primary" onclick="showPage('stopwatch')">Try Stopwatch</a>
+                    <a class="btn ghost" onclick="showPage('quiz')">Take Quiz</a>
+                </div>
+            </div>
+
+            <aside class="hero-card">
+                <p class="hero-card-title">Quick snapshot</p>
+                <ul class="hero-list">
+                    <li><span>Type</span><span>All-in-one productivity app</span></li>
+                    <li><span>Tech</span><span>HTML · CSS · JavaScript</span></li>
+                    <li><span>Focus</span><span>Unified experience</span></li>
+                </ul>
+                <p class="hero-note">
+                    All four tasks combined into a single, cohesive application.
+                </p>
+            </aside>
+        </section>
+
+        <section class="section">
+            <h2 class="section-heading">Tools inside the hub</h2>
+            <p class="section-text">
+                Four lightweight productivity modules accessible from one place. Click any card to jump to that tool.
+            </p>
+
+            <div class="tools-grid">
+                <article class="tool-card" onclick="showPage('home')">
+                    <p class="tool-tag">01 · Entry</p>
+                    <h3>Landing page</h3>
+                    <p>
+                        Sets the tone, explains the idea and gives a single place
+                        to understand what the toolkit offers.
+                    </p>
+                </article>
+
+                <article class="tool-card" onclick="showPage('stopwatch')">
+                    <p class="tool-tag">02 · Time</p>
+                    <h3>Stopwatch module</h3>
+                    <p>
+                        A focused time tracker used to time short study or coding sessions with lap support.
+                    </p>
+                </article>
+
+                <article class="tool-card" onclick="showPage('quiz')">
+                    <p class="tool-tag">03 · Learning</p>
+                    <h3>Quiz module</h3>
+                    <p>
+                        A small quiz that plays with question flow and instant feedback.
+                    </p>
+                </article>
+
+                <article class="tool-card" onclick="showPage('todo')">
+                    <p class="tool-tag">04 · Tasks</p>
+                    <h3>To-do module</h3>
+                    <p>
+                        A daily task list with filters, categories, and simple priorities.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Built as SkillCraft Internship · Combined Productivity Hub
+        </footer>
+    </section>
+
+    <!-- STOPWATCH PAGE -->
+    <section id="stopwatch" class="page-section">
+        <header class="app-header">
+            <h1>Stopwatch</h1>
+            <p>
+                A simple stopwatch with lap support. Time short focus blocks, drop a lap when you hit a checkpoint, then reset when you're done.
+            </p>
+        </header>
+
+        <section class="glass stopwatch">
+            <div class="stopwatch-main">
+                <div class="timer-circle">
+                    <div class="timer-progress" id="timerProgress"></div>
+                    <div class="timer-time" id="timerDisplay">00:00.00</div>
+                    <div class="timer-sub" id="timerState">ready</div>
+                </div>
+
+                <div class="stopwatch-buttons">
+                    <button class="btn" id="startPauseBtn">Start</button>
+                    <button class="btn ghost" id="lapBtn" disabled>Lap</button>
+                    <button class="btn ghost" id="resetBtn" disabled>Reset</button>
+                </div>
+                <p class="hint">
+                    Tip: try timing a 25-minute study block and log a lap every time you complete a small sub-task.
+                </p>
+            </div>
+
+            <aside class="laps">
+                <div class="laps-header">
+                    <span>Laps</span>
+                    <button class="chip" id="clearLapsBtn">Clear</button>
+                </div>
+                <div id="lapsList" class="empty-text">
+                    No laps yet. Start the timer and add one when you reach a checkpoint.
+                </div>
+            </aside>
+        </section>
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section id="quiz" class="page-section">
+        <header class="app-header">
+            <h1>Quiz Game</h1>
+            <p>
+                A short quiz to play with question flow, answer feedback and a tiny progress bar. The idea was to keep the logic small but clear.
+            </p>
+        </header>
+
+        <section class="glass quiz-card" id="quizCard">
+            <div class="quiz-meta">
+                <span id="quizCategory">Category</span>
+                <span id="quizCounter">Question 1 / 1</span>
+            </div>
+            <div class="quiz-progress">
+                <div class="quiz-progress-inner" id="quizProgress"></div>
+            </div>
+
+            <div class="quiz-main">
+                <div class="quiz-question" id="quizQuestion">Loading question…</div>
+                <div class="quiz-options" id="quizOptions"></div>
+            </div>
+
+            <div class="quiz-footer">
+                <span id="quizStatus">Pick an option to continue.</span>
+                <button class="btn ghost" id="nextBtn" disabled>Next</button>
+            </div>
+        </section>
+    </section>
+
+    <!-- TODO PAGE -->
+    <section id="todo" class="page-section">
+        <header class="app-header">
+            <h1>To-Do Manager</h1>
+            <p>
+                A small everyday task board. Add tasks, mark them done, and filter by status or due date.
+            </p>
+        </header>
+
+        <section class="glass todo-layout">
+            <form class="todo-form" id="todoForm">
+                <div class="field">
+                    <label for="taskTitle">Task</label>
+                    <input id="taskTitle" class="input" type="text" placeholder="e.g. Finish CN notes" required>
+                </div>
+
+                <div class="field">
+                    <label for="taskCategory">Category</label>
+                    <select id="taskCategory">
+                        <option value="study">Study</option>
+                        <option value="project">Project</option>
+                        <option value="personal">Personal</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="taskDue">Due date (optional)</label>
+                    <input id="taskDue" class="input" type="date">
+                </div>
+
+                <button type="submit" class="btn">Add task</button>
+                <p class="hint">
+                    Mini-rule: if something takes under two minutes, do it immediately instead of logging it.
+                </p>
+            </form>
+
+            <aside class="todo-panel">
+                <div class="filters">
+                    <button class="filter active" data-filter="all">All</button>
+                    <button class="filter" data-filter="open">Open</button>
+                    <button class="filter" data-filter="done">Done</button>
+                    <button class="filter" data-filter="today">Due today</button>
+                </div>
+
+                <div class="task-list" id="taskList"></div>
+                <p class="empty" id="emptyState">No tasks yet. Add a couple on the left.</p>
+            </aside>
+        </section>
+    </section>
+</main>
+
+<script>
+    // Navigation
+    function showPage(pageId) {
+        document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    // STOPWATCH FUNCTIONALITY
+    const display = document.getElementById("timerDisplay");
+    const stateEl = document.getElementById("timerState");
+    const startPauseBtn = document.getElementById("startPauseBtn");
+    const lapBtn = document.getElementById("lapBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const lapsList = document.getElementById("lapsList");
+    const clearLapsBtn = document.getElementById("clearLapsBtn");
+    const timerProgress = document.getElementById("timerProgress");
+
+    let startTime = null;
+    let elapsed = 0;
+    let running = false;
+    let intervalId = null;
+    let lapCount = 0;
+
+    function formatTime(ms) {
+        const totalSeconds = Math.floor(ms / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        const centis = Math.floor((ms % 1000) / 10);
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${pad(minutes)}:${pad(seconds)}.${pad(centis)}`;
+    }
+
+    function updateDisplay() {
+        const now = Date.now();
+        const currentElapsed = running ? elapsed + (now - startTime) : elapsed;
+        display.textContent = formatTime(currentElapsed);
+        const progress = (currentElapsed % 60000) / 60000;
+        timerProgress.style.transform = `rotate(${progress * 360 - 90}deg)`;
+    }
+
+    function startTimer() {
+        running = true;
+        startTime = Date.now();
+        startPauseBtn.textContent = "Pause";
+        stateEl.textContent = "running";
+        lapBtn.disabled = false;
+        resetBtn.disabled = false;
+        intervalId = setInterval(updateDisplay, 40);
+    }
+
+    function pauseTimer() {
+        running = false;
+        elapsed += Date.now() - startTime;
+        clearInterval(intervalId);
+        startPauseBtn.textContent = "Resume";
+        stateEl.textContent = "paused";
+    }
+
+    function resetTimer() {
+        running = false;
+        clearInterval(intervalId);
+        elapsed = 0;
+        startTime = null;
+        lapCount = 0;
+        display.textContent = "00:00.00";
+        stateEl.textContent = "ready";
+        timerProgress.style.transform = "rotate(-90deg)";
+        startPauseBtn.textContent = "Start";
+        lapBtn.disabled = true;
+        resetBtn.disabled = true;
+        lapsList.innerHTML = '<div class="empty-text">No laps yet. Start the timer and add one when you reach a checkpoint.</div>';
+    }
+
+    function addLap() {
+        if (!running && elapsed === 0) return;
+        const now = running ? elapsed + (Date.now() - startTime) : elapsed;
+        lapCount += 1;
+        if (lapCount === 1) {
+            lapsList.innerHTML = "";
+        }
+        const row = document.createElement("div");
+        row.className = "lap-row";
+        row.innerHTML = `<span>#${lapCount}</span><span>${formatTime(now)}</span>`;
+        lapsList.prepend(row);
+    }
+
+    startPauseBtn.addEventListener("click", () => {
+        if (!running) {
+            startTimer();
+        } else {
+            pauseTimer();
+        }
+    });
+
+    resetBtn.addEventListener("click", resetTimer);
+    lapBtn.addEventListener("click", addLap);
+    clearLapsBtn.addEventListener("click", () => {
+        lapsList.innerHTML = '<div class="empty-text">Lap history cleared. Start again when you want.</div>';
+        lapCount = 0;
+    });
+
+    resetTimer();
+
+    // QUIZ FUNCTIONALITY
+    const questions = [
+        {
+            text: "Which HTML tag is used to create a hyperlink?",
+            options: ["<a>", "<link>", "<button>", "<href>"],
+            answerIndex: 0,
+            category: "HTML"
+        },
+        {
+            text: "Which CSS property controls the space inside a box, between content and border?",
+            options: ["margin", "padding", "gap", "border-spacing"],
+            answerIndex: 1,
+            category: "CSS"
+        },
+        {
+            text: "Which JavaScript method runs code after a delay?",
+            options: ["sleep()", "later()", "setTimeout()", "wait()"],
+            answerIndex: 2,
+            category: "JavaScript"
+        },
+        {
+            text: "What does DOM stand for?",
+            options: [
+                "Document Object Model",
+                "Data Object Manager",
+                "Digital Output Method",
+                "Display Orientation Mode"
+            ],
+            answerIndex: 0,
+            category: "Web Development"
+        }
+    ];
+
+    const quizCategory = document.getElementById("quizCategory");
+    const quizCounter = document.getElementById("quizCounter");
+    const quizProgress = document.getElementById("quizProgress");
+    const quizQuestion = document.getElementById("quizQuestion");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizStatus = document.getElementById("quizStatus");
+    const nextBtn = document.getElementById("nextBtn");
+    const quizCard = document.getElementById("quizCard");
+
+    let currentIndex = 0;
+    let score = 0;
+    let hasAnswered = false;
+
+    function renderQuestion() {
+        const q = questions[currentIndex];
+        hasAnswered = false;
+        nextBtn.disabled = true;
+
+        quizCategory.textContent = q.category;
+        quizCounter.textContent = `Question ${currentIndex + 1} / ${questions.length}`;
+        quizQuestion.textContent = q.text;
+        quizStatus.textContent = "Pick an option to continue.";
+
+        const progressPercent = (currentIndex / questions.length) * 100;
+        quizProgress.style.width = progressPercent + "%";
+
+        quizOptions.innerHTML = "";
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "quiz-option";
+            btn.textContent = opt;
+            btn.addEventListener("click", () => handleAnswer(btn, idx));
+            quizOptions.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(clickedButton, idx) {
+        if (hasAnswered) return;
+        hasAnswered = true;
+
+        const q = questions[currentIndex];
+        const optionButtons = quizOptions.querySelectorAll(".quiz-option");
+
+        optionButtons.forEach((btn, i) => {
+            btn.disabled = true;
+            if (i === q.answerIndex) {
+                btn.classList.add("correct");
+            }
+            if (i === idx && i !== q.answerIndex) {
+                btn.classList.add("wrong");
+            }
+        });
+
+        if (idx === q.answerIndex) {
+            score++;
+            quizStatus.textContent = "Correct ✓";
+        } else {
+            quizStatus.textContent = `Correct answer: ${q.options[q.answerIndex]}`;
+        }
+
+        nextBtn.disabled = false;
+        nextBtn.textContent = currentIndex === questions.length - 1 ? "Finish" : "Next";
+    }
+
+    function showSummary() {
+        quizCard.innerHTML = `
+            <div class="summary">
+                <h2>Summary</h2>
+                <p>You reached the end of this short quiz.</p>
+                <p class="summary-score">Score: <strong>${score} / ${questions.length}</strong></p>
+                <p class="summary-text">
+                    The focus here was not question difficulty, but the flow: loading a question, picking an option,
+                    seeing feedback immediately and tracking progress.
+                </p>
+                <div class="summary-actions">
+                    <button class="btn" id="restartBtn">Restart quiz</button>
+                </div>
+            </div>
+        `;
+
+        document.getElementById("restartBtn").addEventListener("click", () => {
+            currentIndex = 0;
+            score = 0;
+            quizCard.innerHTML = `
+                <div class="quiz-meta">
+                    <span id="quizCategory">Category</span>
+                    <span id="quizCounter">Question 1 / 1</span>
+                </div>
+                <div class="quiz-progress">
+                    <div class="quiz-progress-inner" id="quizProgress"></div>
+                </div>
+                <div class="quiz-main">
+                    <div class="quiz-question" id="quizQuestion">Loading question…</div>
+                    <div class="quiz-options" id="quizOptions"></div>
+                </div>
+                <div class="quiz-footer">
+                    <span id="quizStatus">Pick an option to continue.</span>
+                    <button class="btn ghost" id="nextBtn" disabled>Next</button>
+                </div>
+            `;
+            initQuiz();
+        });
+    }
+
+    function initQuiz() {
+        const newQuizCategory = document.getElementById("quizCategory");
+        const newQuizCounter = document.getElementById("quizCounter");
+        const newQuizProgress = document.getElementById("quizProgress");
+        const newQuizQuestion = document.getElementById("quizQuestion");
+        const newQuizOptions = document.getElementById("quizOptions");
+        const newQuizStatus = document.getElementById("quizStatus");
+        const newNextBtn = document.getElementById("nextBtn");
+
+        Object.assign(window, {
+            quizCategory: newQuizCategory,
+            quizCounter: newQuizCounter,
+            quizProgress: newQuizProgress,
+            quizQuestion: newQuizQuestion,
+            quizOptions: newQuizOptions,
+            quizStatus: newQuizStatus,
+            nextBtn: newNextBtn
+        });
+
+        newNextBtn.addEventListener("click", () => {
+            currentIndex++;
+            if (currentIndex >= questions.length) {
+                showSummary();
+            } else {
+                renderQuestion();
+            }
+        });
+
+        renderQuestion();
+    }
+
+    nextBtn.addEventListener("click", () => {
+        currentIndex++;
+        if (currentIndex >= questions.length) {
+            showSummary();
+        } else {
+            renderQuestion();
+        }
+    });
+
+    renderQuestion();
+
+    // TODO FUNCTIONALITY
+    const STORAGE_KEY = "todo.tasks.v1";
+    const todoForm = document.getElementById("todoForm");
+    const taskTitleInput = document.getElementById("taskTitle");
+    const taskCategoryInput = document.getElementById("taskCategory");
+    const taskDueInput = document.getElementById("taskDue");
+    const taskList = document.getElementById("taskList");
+    const emptyState = document.getElementById("emptyState");
+    const filterButtons = document.querySelectorAll(".filter");
+
+    let tasks = [];
+    let activeFilter = "all";
+
+    function loadTasks() {
+        try {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            tasks = stored ? JSON.parse(stored) : [];
+        } catch (e) {
+            tasks = [];
+        }
+    }
+
+    function saveTasks() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+        taskList.innerHTML = "";
+        let visible = tasks;
+        const todayISO = new Date().toISOString().slice(0, 10);
+
+        if (activeFilter === "open") {
+            visible = tasks.filter(t => !t.done);
+        } else if (activeFilter === "done") {
+            visible = tasks.filter(t => t.done);
+        } else if (activeFilter === "today") {
+            visible = tasks.filter(t => t.due && t.due === todayISO);
+        }
+
+        if (visible.length === 0) {
+            emptyState.style.display = "block";
+        } else {
+            emptyState.style.display = "none";
+        }
+
+        visible.forEach(task => {
+            const el = document.createElement("div");
+            el.className = "task" + (task.done ? " completed" : "");
+            el.innerHTML = `
+                <div class="task-main">
+                    <div class="task-title">
+                        <input type="checkbox" class="toggle" data-id="${task.id}" ${task.done ? "checked" : ""}>
+                        <span>${task.title}</span>
+                    </div>
+                    <div class="task-meta">
+                        ${task.category}${task.due ? " · due " + task.due : ""}
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="small-btn" data-id="${task.id}" data-action="edit">Edit</button>
+                    <button class="small-btn" data-id="${task.id}" data-action="delete">Delete</button>
+                </div>
+            `;
+            taskList.appendChild(el);
+        });
+    }
+
+    todoForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = taskTitleInput.value.trim();
+        if (!title) return;
+
+        const newTask = {
+            id: Date.now().toString(),
+            title,
+            category: taskCategoryInput.value,
+            due: taskDueInput.value || null,
+            done: false
+        };
+
+        tasks.unshift(newTask);
+        saveTasks();
+        renderTasks();
+        todoForm.reset();
+    });
+
+    taskList.addEventListener("click", (e) => {
+        const toggle = e.target.closest(".toggle");
+        const btn = e.target.closest(".small-btn");
+
+        if (toggle) {
+            const id = toggle.getAttribute("data-id");
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.done = toggle.checked;
+                saveTasks();
+                renderTasks();
+            }
+        }
+
+        if (btn) {
+            const id = btn.getAttribute("data-id");
+            const action = btn.getAttribute("data-action");
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+
+            if (action === "delete") {
+                tasks = tasks.filter(t => t.id !== id);
+                saveTasks();
+                renderTasks();
+            } else if (action === "edit") {
+                const updated = prompt("Edit task:", task.title);
+                if (updated !== null) {
+                    const trimmed = updated.trim();
+                    if (trimmed) {
+                        task.title = trimmed;
+                        saveTasks();
+                        renderTasks();
+                    }
+                }
+            }
+        }
+    });
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            filterButtons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeFilter = btn.getAttribute("data-filter");
+            renderTasks();
+        });
+    });
+
+    loadTasks();
+    renderTasks();
+</script>
+</body>
+</html>
